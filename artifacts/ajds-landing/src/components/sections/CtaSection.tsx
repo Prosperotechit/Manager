@@ -37,12 +37,11 @@ export default function CtaSection() {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" className="rounded-full w-full sm:w-auto h-14 px-8 text-base font-bold bg-primary hover:bg-primary/90 text-white group">
-              Book a Free Strategy Session
-              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button size="lg" variant="outline" className="rounded-full w-full sm:w-auto h-14 px-8 text-base font-bold border-2 border-white/20 text-white hover:bg-white hover:text-black">
-              Contact Our Team
+            <Button size="lg" variant="outline" className="rounded-full w-full sm:w-auto h-14 px-8 text-base font-bold border-2 border-white/20 text-white hover:bg-white hover:text-black" asChild>
+              <a href="mailto:askjanedigitalsolutions@gmail.com">
+                Contact Our Team
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </a>
             </Button>
           </div>
           
