@@ -47,9 +47,6 @@ export default function ServicesSection() {
               Enterprise-grade digital transformation capabilities. We build robust systems designed to scale from day one.
             </p>
           </div>
-          <Button variant="outline" className="rounded-full w-fit">
-            View All Capabilities
-          </Button>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
