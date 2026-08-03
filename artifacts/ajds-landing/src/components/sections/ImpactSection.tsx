@@ -1,14 +1,7 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import React, { useEffect } from 'react';
+import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import { Quote } from 'lucide-react';
-
-const stats = [
-  { value: 150, suffix: '+', label: 'Projects Delivered' },
-  { value: 80, suffix: '+', label: 'Clients Served' },
-  { value: 500, suffix: '+', label: 'AI Workflows Built' },
-  { value: 1, suffix: 'M+', label: 'Hours Saved' }
-];
 
 const testimonials = [
   {
@@ -31,37 +24,6 @@ const testimonials = [
   }
 ];
 
-function Counter({ end, suffix }: { end: number, suffix: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-
-  useEffect(() => {
-    if (!inView) return;
-    let start = 0;
-    const duration = 2000;
-    const increment = end / (duration / 16);
-    
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= end) {
-        setCount(end);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, 16);
-    
-    return () => clearInterval(timer);
-  }, [inView, end]);
-
-  return (
-    <div ref={ref} className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground font-sans tracking-tight">
-      {count}{suffix}
-    </div>
-  );
-}
-
 export default function ImpactSection() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
 
@@ -77,24 +39,6 @@ export default function ImpactSection() {
     <section id="impact" className="py-24 bg-white relative">
       <div className="container mx-auto px-4 md:px-6">
         
-        {/* Stats */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-32">
-          {stats.map((stat, index) => (
-            <motion.div 
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="text-center"
-            >
-              <Counter end={stat.value} suffix={stat.suffix} />
-              <div className="h-1 w-12 bg-primary mx-auto my-4 rounded-full" />
-              <p className="font-bold text-muted-foreground uppercase tracking-wider text-sm">{stat.label}</p>
-            </motion.div>
-          ))}
-        </div>
-
         {/* Testimonials */}
         <div className="max-w-4xl mx-auto bg-gray-50 rounded-[3rem] p-8 md:p-16 relative">
           <Quote className="absolute top-12 left-12 text-primary/10 w-24 h-24 pointer-events-none" />
