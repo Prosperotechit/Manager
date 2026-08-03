@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 
 export default function CtaSection() {
@@ -37,12 +36,13 @@ export default function CtaSection() {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button size="lg" variant="outline" className="rounded-full w-full sm:w-auto h-14 px-8 text-base font-bold border-2 border-white/20 text-white hover:bg-white hover:text-black" asChild>
-              <a href="mailto:askjanedigitalsolutions@gmail.com">
-                Contact Our Team
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </a>
-            </Button>
+            <a
+              href="mailto:askjanedigitalsolutions@gmail.com"
+              className="inline-flex items-center justify-center rounded-full h-14 px-8 text-base font-bold border-2 border-white/20 text-white hover:bg-white hover:text-black transition-colors w-full sm:w-auto"
+            >
+              Contact Our Team
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </a>
           </div>
           
           <p className="mt-8 text-sm text-gray-400">
