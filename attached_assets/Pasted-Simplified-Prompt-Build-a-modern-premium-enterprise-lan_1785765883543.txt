@@ -1,0 +1,365 @@
+Simplified Prompt
+
+
+
+> Build a modern, premium, enterprise landing page for **AskJane Digital Solutions (AJDS)**.
+
+>
+
+> **About AJDS**
+
+>
+
+> AskJane Digital Solutions is an AI implementation and digital transformation company helping governments, healthcare organizations, educational institutions, NGOs, and businesses implement AI, automation, software, and digital solutions that improve efficiency and drive growth.
+
+>
+
+> We don't just advise—we implement.
+
+>
+
+> ## Brand Style
+
+>
+
+> * Professional
+
+> * Premium
+
+> * Modern
+
+> * Innovative
+
+> * Human-centered
+
+> * Enterprise-grade
+
+>
+
+> **Colors**
+
+>
+
+> * Primary: #00C853
+
+> * Secondary: #EC407A
+
+> * White backgrounds
+
+> * Soft gradients
+
+> * Glassmorphism accents
+
+> * Minimal shadows
+
+>
+
+> **Typography**
+
+>
+
+> * Inter or Manrope
+
+> * Large bold headings
+
+> * Plenty of whitespace
+
+> * Responsive
+
+> * Mobile-first
+
+>
+
+> ---
+
+>
+
+> ## 1. Hero Section
+
+>
+
+> **Headline**
+
+>
+
+> **Transforming Organizations Through AI & Digital Innovation**
+
+>
+
+> **Subheadline**
+
+>
+
+> We help governments, hospitals, educational institutions, NGOs, and businesses implement AI-powered systems that improve efficiency, reduce costs, and accelerate growth.
+
+>
+
+> CTA Buttons
+
+>
+
+> * Book a Consultation
+
+> * Explore Our Solutions
+
+>
+
+> Include a premium AI illustration connecting healthcare, government, education, finance, logistics, and business.
+
+>
+
+> ---
+
+>
+
+> ## 2. About + Why AJDS
+
+>
+
+> Combine these into one section.
+
+>
+
+> Explain:
+
+>
+
+> * AI implementation partner
+
+> * End-to-end execution
+
+> * Global standards
+
+> * Local understanding
+
+> * Secure and scalable solutions
+
+>
+
+> Add 4 feature cards:
+
+>
+
+> * AI Experts
+
+> * End-to-End Delivery
+
+> * Fast Implementation
+
+> * Continuous Support
+
+>
+
+> ---
+
+>
+
+> ## 3. Services
+
+>
+
+> Display 6 premium cards instead of 12.
+
+>
+
+> Include:
+
+>
+
+> * AI Strategy & Implementation
+
+> * Process Automation
+
+> * Custom Software Development
+
+> * Healthcare Digitalization
+
+> * Government Innovation
+
+> * Data Analytics & Dashboards
+
+>
+
+> ---
+
+>
+
+> ## 4. Industries We Serve
+
+>
+
+> Display icons/cards for:
+
+>
+
+> * Healthcare
+
+> * Government
+
+> * Education
+
+> * Finance
+
+> * Business
+
+> * NGOs
+
+>
+
+> ---
+
+>
+
+> ## 5. Our Process
+
+>
+
+> Horizontal 5-step timeline:
+
+>
+
+> Discover → Strategy → Build → Implement → Scale
+
+>
+
+> ---
+
+>
+
+> ## 6. Impact Section
+
+>
+
+> Combine Success Metrics and Testimonials.
+
+>
+
+> Animated counters:
+
+>
+
+> * Projects Delivered
+
+> * Clients Served
+
+> * AI Workflows Built
+
+> * Hours Saved
+
+>
+
+> Below the counters, display 2–3 rotating testimonial cards.
+
+>
+
+> ---
+
+>
+
+> ## 7. Final Call to Action
+
+>
+
+> **Ready to Transform Your Organization?**
+
+>
+
+> Buttons:
+
+>
+
+> * Book a Free Strategy Session
+
+> * Contact Our Team
+
+>
+
+> ---
+
+>
+
+> ## 8. Footer
+
+>
+
+> Include:
+
+>
+
+> * Company description
+
+> * Email: [askjanedigitalsolutions@gmail.com](mailto:askjanedigitalsolutions@gmail.com)
+
+> * Phone: +1 (647) 410-7459
+
+> * Address: 53 Keeler Court, Norwood, Ontario K0L 2V0, Canada
+
+> * Social media icons
+
+>
+
+> ---
+
+>
+
+> **Technical Requirements**
+
+>
+
+> * Next.js
+
+> * React
+
+> * Tailwind CSS
+
+> * Framer Motion
+
+> * Lucide Icons
+
+> * SEO optimized
+
+> * Fully responsive
+
+> * Sticky navigation
+
+> * Smooth scrolling
+
+> * Reusable components
+
+> * Clean code
+
+> * Enterprise-quality UI
+
+>
+
+> The final design should feel similar in quality to Accenture, IBM, Microsoft AI, or Deloitte Digital, with AJDS's distinctive green-and-pink branding and a strong focus on AI implementation rather than consulting.
+
+
+
+### Result
+
+
+
+This reduces the page from **10–12 sections down to 8 concise sections**, making it easier to navigate while still looking like a premium enterprise website.
+
+
+
+If your goal is a **very modern SaaS-style homepage** (similar to OpenAI, Notion, Stripe, or Vercel), I'd simplify it even further to just **6 sections**:
+
+
+
+1. Hero
+
+2. Trusted By
+
+3. Services
+
+4. How We Work
+
+5. Why AJDS
+
+6. Final CTA + Footer
+
+
+
+That version tends to convert better because it's cleaner, faster to scan, and keeps visitors focused on booking a consultation.

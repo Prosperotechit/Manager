@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "AskJane Digital Solutions"
+description = "A premium enterprise landing page for AskJane Digital Solutions (AJDS), an AI implementation and digital transformation company serving governments, healthcare, education, NGOs, and businesses. Features 8 sections: hero, about/why AJDS, services, industries, process timeline, impact metrics with testimonials, CTA, and footer."
+version = "1.0.0"
+id = "artifacts/ajds-landing"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22463
+
+[services.development]
+run = "pnpm --filter @workspace/ajds-landing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ajds-landing", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/ajds-landing/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22463"
+BASE_PATH = "/"
