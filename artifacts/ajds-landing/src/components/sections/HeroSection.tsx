@@ -98,7 +98,7 @@ export default function HeroSection() {
                   </div>
                 ))}
               </div>
-              <p>Trusted by <strong className="text-foreground">80+</strong> global enterprises</p>
+              <p>Trusted by global enterprises</p>
             </motion.div>
           </motion.div>
 
