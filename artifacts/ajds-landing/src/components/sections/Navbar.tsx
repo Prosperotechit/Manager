@@ -51,8 +51,8 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-4 md:px-8 lg:px-12 flex items-center justify-between">
         <div className="flex items-center gap-3 z-50">
-          <div className="rounded-xl overflow-hidden bg-[#0A0510] h-11 w-11 flex-shrink-0 flex items-center justify-center p-1">
-            <img src={ajdsLogo} alt="AJDS Logo" className="h-full w-full object-contain mix-blend-screen" />
+          <div className="h-11 w-11 flex-shrink-0 flex items-center justify-center">
+            <img src={ajdsLogo} alt="AJDS Logo" className="h-full w-full object-contain" style={{ mixBlendMode: 'screen' }} />
           </div>
           <div className="flex flex-col">
             <span className="text-xl font-bold tracking-tight text-secondary leading-tight">

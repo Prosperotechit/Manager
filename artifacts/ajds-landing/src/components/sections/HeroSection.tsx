@@ -119,12 +119,13 @@ export default function HeroSection() {
             transition={{ duration: 1, delay: 0.2 }}
           >
             {/* The Logo as Illustration */}
-            <div className="relative w-full max-w-md xl:max-w-lg aspect-square flex items-center justify-center mix-blend-multiply">
+            <div className="relative w-full max-w-md xl:max-w-lg aspect-square flex items-center justify-center">
               <div className="absolute inset-0 bg-secondary/10 rounded-full blur-[80px]" />
               <img 
                 src={ajdsLogo} 
                 alt="AJDS Cyber Goat Illustration" 
-                className="w-full h-full object-contain filter drop-shadow-[0_0_30px_rgba(236,64,122,0.3)] z-10"
+                className="w-full h-full object-contain z-10"
+                style={{ mixBlendMode: 'screen' }}
               />
             </div>
             
@@ -132,7 +133,7 @@ export default function HeroSection() {
             <motion.div 
               animate={{ y: [0, -15, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-10 lg:top-24 right-0 lg:-right-8 bg-white border border-gray-100 shadow-2xl rounded-2xl p-5 flex flex-col gap-3 z-20 w-64"
+              className="absolute top-10 lg:top-24 right-0 lg:-right-8 bg-green-50 border border-primary/20 shadow-2xl rounded-2xl p-5 flex flex-col gap-3 z-20 w-64"
             >
               <div className="flex items-center gap-3 mb-1">
                 <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
