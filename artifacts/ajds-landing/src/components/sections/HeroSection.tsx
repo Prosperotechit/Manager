@@ -1,10 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, PlayCircle } from 'lucide-react';
-// We will use the dynamically generated image once it's ready. 
-// For now, setting up the import structure.
-import heroImage from '@assets/generated_images/hero-illustration.png';
+import { ArrowRight, PlayCircle, ShieldCheck, Brain, Users, MessageSquareText, Bot } from 'lucide-react';
+import ajdsLogo from '@assets/1abed6a0-48d3-4b20-936a-f5fc57a307a2_1785765976798.jpg';
 
 export default function HeroSection() {
   const containerVariants = {
@@ -13,145 +11,176 @@ export default function HeroSection() {
       opacity: 1,
       transition: {
         staggerChildren: 0.1,
-        delayChildren: 0.2
+        delayChildren: 0.1
       }
     }
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+    hidden: { opacity: 0, y: 10 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
   };
 
   const scrollToSolutions = () => {
     document.querySelector('#solutions')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const scrollToCta = () => {
-    document.querySelector('#cta')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToProcess = () => {
+    document.querySelector('#process')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section className="relative min-h-[100dvh] pt-24 pb-16 md:pt-32 md:pb-24 flex items-center overflow-hidden">
-      {/* Abstract Background Elements */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-primary/5 blur-[120px]" />
-        <div className="absolute top-[20%] -right-[10%] w-[40%] h-[60%] rounded-full bg-secondary/5 blur-[120px]" />
-        
-        {/* Subtle Grid pattern */}
-        <div 
-          className="absolute inset-0 opacity-[0.03]" 
-          style={{ 
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")` 
-          }} 
-        />
-      </div>
+    <section id="home" className="relative min-h-[100dvh] pt-32 pb-0 md:pt-40 flex flex-col justify-between overflow-hidden">
+      
+      {/* Decorative Background Blob behind the logo */}
+      <div className="absolute top-1/4 right-0 w-[50%] h-[70%] bg-pink-100/50 rounded-full blur-[100px] pointer-events-none -z-10" />
 
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+      <div className="container mx-auto px-4 md:px-8 lg:px-12 relative z-10 flex-1 flex flex-col justify-center">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center mb-20">
           
+          {/* Left Column: Content */}
           <motion.div 
-            className="flex flex-col gap-6 text-center lg:text-left pt-10 lg:pt-0"
+            className="flex flex-col gap-6 text-left"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
           >
-            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary w-fit mx-auto lg:mx-0 border border-primary/20">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-wider">Enterprise AI Implementation</span>
+            {/* Top Tag Row */}
+            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2">
+              <span className="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">AI-Powered</span>
+              <span className="text-primary/40 font-black">•</span>
+              <span className="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Impact-Driven</span>
+              <span className="text-primary/40 font-black">•</span>
+              <span className="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Future-Ready</span>
             </motion.div>
             
             <motion.h1 
               variants={itemVariants}
-              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-foreground leading-[1.1]"
+              className="text-4xl md:text-6xl lg:text-[4.5rem] font-extrabold tracking-tight text-foreground leading-[1.05]"
             >
-              Transforming <br className="hidden md:block lg:hidden xl:block" />
-              Organizations <br className="hidden md:block" />
-              Through <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">AI & Digital</span> Innovation
+              Empowering <br /> Organizations <br />
+              Through <span className="text-primary">AI &</span> <br />
+              <span className="text-secondary">Digital</span> Innovation
             </motion.h1>
             
             <motion.p 
               variants={itemVariants}
-              className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+              className="text-lg md:text-xl text-foreground/80 max-w-lg leading-relaxed font-medium mt-2"
             >
-              We help governments, hospitals, educational institutions, NGOs, and businesses implement AI-powered systems that improve efficiency, reduce costs, and accelerate growth.
+              AskJane Digital Solutions helps organizations harness the power of artificial intelligence and digital transformation to drive efficiency, innovation, and sustainable growth.
             </motion.p>
             
+            {/* Buttons */}
             <motion.div 
               variants={itemVariants}
-              className="flex flex-col sm:flex-row items-center gap-4 mt-4 justify-center lg:justify-start"
+              className="flex flex-col sm:flex-row items-center gap-4 mt-4"
             >
-              <Button size="lg" className="rounded-full w-full sm:w-auto h-14 px-8 text-base font-semibold group" onClick={scrollToCta}>
-                Book a Consultation
+              <Button size="lg" className="rounded-lg w-full sm:w-auto h-14 px-8 text-base font-bold group bg-primary hover:bg-primary/90 text-white" onClick={scrollToSolutions}>
+                Explore Our Solutions
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button size="lg" variant="outline" className="rounded-full w-full sm:w-auto h-14 px-8 text-base font-semibold border-2 hover:bg-muted/50" onClick={scrollToSolutions}>
-                Explore Our Solutions
+              <Button size="lg" variant="outline" className="rounded-lg w-full sm:w-auto h-14 px-8 text-base font-bold border-2 text-foreground border-foreground/10 hover:bg-foreground/5" onClick={scrollToProcess}>
+                <PlayCircle className="mr-2 w-5 h-5 text-secondary" />
+                See How We Work
               </Button>
             </motion.div>
             
-            <motion.div variants={itemVariants} className="mt-8 flex items-center justify-center lg:justify-start gap-4 text-sm font-medium text-muted-foreground">
-              <div className="flex -space-x-2">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-gray-100 flex items-center justify-center overflow-hidden">
-                     <img src={`https://api.dicebear.com/7.x/notionists/svg?seed=${i}AskJane`} alt="Avatar" className="w-full h-full opacity-80" />
-                  </div>
-                ))}
+            {/* Trust Badges */}
+            <motion.div variants={itemVariants} className="mt-8 flex flex-col sm:flex-row gap-6 pt-6 border-t border-border/50">
+              <div className="flex items-center gap-3">
+                <ShieldCheck className="text-primary w-6 h-6" />
+                <div>
+                  <h4 className="text-sm font-bold text-foreground">Secure & Reliable</h4>
+                  <p className="text-xs text-muted-foreground">Enterprise-grade security</p>
+                </div>
               </div>
-              <p>Trusted by global enterprises</p>
+              <div className="flex items-center gap-3">
+                <Brain className="text-primary w-6 h-6" />
+                <div>
+                  <h4 className="text-sm font-bold text-foreground">AI-Powered</h4>
+                  <p className="text-xs text-muted-foreground">Intelligent solutions</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <Users className="text-primary w-6 h-6" />
+                <div>
+                  <h4 className="text-sm font-bold text-foreground">Expert Team</h4>
+                  <p className="text-xs text-muted-foreground">Skilled professionals</p>
+                </div>
+              </div>
             </motion.div>
           </motion.div>
 
+          {/* Right Column: Illustration & Float */}
           <motion.div 
-            className="relative lg:h-[600px] w-full flex items-center justify-center"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
+            className="relative lg:h-[600px] w-full flex items-center justify-center lg:justify-end"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.2 }}
           >
-            <div className="relative w-full max-w-lg aspect-square lg:aspect-auto lg:h-full rounded-3xl overflow-hidden border border-white/40 shadow-2xl shadow-primary/10 glass-panel">
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 via-transparent to-secondary/10 mix-blend-overlay z-10 pointer-events-none" />
+            {/* The Logo as Illustration */}
+            <div className="relative w-full max-w-md xl:max-w-lg aspect-square flex items-center justify-center mix-blend-multiply">
+              <div className="absolute inset-0 bg-secondary/10 rounded-full blur-[80px]" />
               <img 
-                src={heroImage} 
-                alt="AI Technology Network" 
-                className="w-full h-full object-cover object-center scale-[1.02] hover:scale-[1.05] transition-transform duration-1000"
-                onError={(e) => {
-                  // Fallback gradient if image generation is delayed
-                  (e.target as HTMLImageElement).src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAlIiB5MT0iMTAwJSIgeDI9IjEwMCUiIHkyPSIwJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwQzg1MyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0VDNDA3QSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjZykiIG9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==';
-                }}
+                src={ajdsLogo} 
+                alt="AJDS Cyber Goat Illustration" 
+                className="w-full h-full object-contain filter drop-shadow-[0_0_30px_rgba(236,64,122,0.3)] z-10"
               />
-              
-              {/* Floating badges */}
-              <motion.div 
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-12 -left-4 md:-left-8 bg-white/90 backdrop-blur-md border border-gray-100 shadow-xl rounded-2xl p-4 flex items-center gap-4 z-20"
-              >
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
-                  <div className="w-3 h-3 rounded-full bg-primary animate-ping" />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">System Status</p>
-                  <p className="text-sm font-bold text-foreground">Optimized</p>
-                </div>
-              </motion.div>
-              
-              <motion.div 
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute bottom-16 -right-4 md:-right-8 bg-white/90 backdrop-blur-md border border-gray-100 shadow-xl rounded-2xl p-4 flex items-center gap-4 z-20"
-              >
-                <div className="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
-                  <PlayCircle size={20} />
-                </div>
-                <div>
-                  <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Efficiency Gain</p>
-                  <p className="text-lg font-extrabold text-foreground">+340%</p>
-                </div>
-              </motion.div>
-              
             </div>
+            
+            {/* Floating Assistant Card */}
+            <motion.div 
+              animate={{ y: [0, -15, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-10 lg:top-24 right-0 lg:-right-8 bg-white border border-gray-100 shadow-2xl rounded-2xl p-5 flex flex-col gap-3 z-20 w-64"
+            >
+              <div className="flex items-center gap-3 mb-1">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                  <Bot size={22} />
+                </div>
+                <div>
+                  <p className="text-sm font-bold text-foreground leading-tight">AskJane<br/>Assistant</p>
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Hi! I'm your AI assistant. How can I help you today?
+              </p>
+              <button className="mt-2 w-full bg-secondary hover:bg-secondary/90 text-white rounded-lg py-2.5 px-4 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                Chat Now <MessageSquareText size={16} />
+              </button>
+            </motion.div>
+            
           </motion.div>
           
+        </div>
+      </div>
+      
+      {/* Bottom Green Bar */}
+      <div className="w-full bg-[#0D4D2A] mt-auto">
+        <div className="container mx-auto px-4 md:px-8 lg:px-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/10 border-t border-white/10">
+            {[
+              { title: "AI Strategy &\nImplementation", subtitle: "Tailored AI solutions" },
+              { title: "Digital\nTransformation", subtitle: "Modernize processes" },
+              { title: "Data &\nAnalytics", subtitle: "Turn data into insights" },
+              { title: "Automation &\nIntegration", subtitle: "Streamline operations" }
+            ].map((col, idx) => (
+              <div key={idx} className="py-6 px-4 md:px-8 flex flex-col gap-2 group">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded bg-white/10 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+                    {idx === 0 && <Brain size={16} />}
+                    {idx === 1 && <PlayCircle size={16} />}
+                    {idx === 2 && <ShieldCheck size={16} />}
+                    {idx === 3 && <Bot size={16} />}
+                  </div>
+                  <div>
+                    <h3 className="text-white text-sm font-bold leading-snug whitespace-pre-line">{col.title}</h3>
+                    <p className="text-white/60 text-xs mt-1">{col.subtitle}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
