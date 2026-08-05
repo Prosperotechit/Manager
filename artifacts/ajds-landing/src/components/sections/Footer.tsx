@@ -1,16 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { FaGoogle } from 'react-icons/fa';
+import { Link } from 'wouter';
 import ajdsLogo from '@assets/1abed6a0-48d3-4b20-936a-f5fc57a307a2_1785765976798.jpg';
-import LegalModal, { LegalDoc } from '@/components/LegalModal';
 
 export default function Footer() {
-  const [legalDoc, setLegalDoc] = useState<LegalDoc | null>(null);
-
-  const openDoc = (e: React.MouseEvent, doc: LegalDoc) => {
-    e.preventDefault();
-    setLegalDoc(doc);
-  };
-
   return (
     <footer className="bg-muted border-t border-border pt-20 pb-10">
       <div className="container mx-auto px-4 md:px-8 lg:px-12">
@@ -56,9 +49,9 @@ export default function Footer() {
           <div>
             <h4 className="font-bold text-lg mb-6 text-foreground">Legal</h4>
             <ul className="space-y-3">
-              <li><a href="#" onClick={(e) => openDoc(e, 'privacy')} className="text-muted-foreground text-sm font-medium hover:text-primary transition-colors cursor-pointer">Privacy Policy</a></li>
-              <li><a href="#" onClick={(e) => openDoc(e, 'terms')} className="text-muted-foreground text-sm font-medium hover:text-primary transition-colors cursor-pointer">Terms of Service</a></li>
-              <li><a href="#" onClick={(e) => openDoc(e, 'security')} className="text-muted-foreground text-sm font-medium hover:text-primary transition-colors cursor-pointer">Security Overview</a></li>
+              <li><Link href="/legal/privacy-policy" className="text-muted-foreground text-sm font-medium hover:text-primary transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/legal/terms-of-service" className="text-muted-foreground text-sm font-medium hover:text-primary transition-colors">Terms of Service</Link></li>
+              <li><Link href="/legal/security-overview" className="text-muted-foreground text-sm font-medium hover:text-primary transition-colors">Security Overview</Link></li>
             </ul>
           </div>
 
@@ -96,7 +89,6 @@ export default function Footer() {
         </div>
       </div>
 
-      <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
     </footer>
   );
 }

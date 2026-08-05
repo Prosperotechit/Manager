@@ -3,6 +3,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import LandingPage from '@/pages/LandingPage';
+import ServiceDetailPage from '@/pages/ServiceDetailPage';
+import LegalPage from '@/pages/LegalPage';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 
 const queryClient = new QueryClient();
@@ -11,6 +13,10 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={LandingPage} />
+      <Route path="/services/:slug" component={ServiceDetailPage} />
+      <Route path="/legal/privacy-policy" component={LegalPage} />
+      <Route path="/legal/terms-of-service" component={LegalPage} />
+      <Route path="/legal/security-overview" component={LegalPage} />
       <Route component={NotFound} />
     </Switch>
   );
