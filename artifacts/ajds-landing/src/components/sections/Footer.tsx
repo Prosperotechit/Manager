@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaLinkedin, FaTwitter, FaFacebook, FaInstagram } from 'react-icons/fa';
+import { FaGoogle } from 'react-icons/fa';
 import ajdsLogo from '@assets/1abed6a0-48d3-4b20-936a-f5fc57a307a2_1785765976798.jpg';
 
 export default function Footer() {
@@ -27,17 +27,8 @@ export default function Footer() {
               An AI implementation and digital transformation company. We build enterprise-grade systems that drive efficiency and growth globally.
             </p>
             <div className="flex gap-3">
-              <a href="#" className="w-9 h-9 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-primary hover:text-white transition-colors">
-                <FaLinkedin size={16} />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-primary hover:text-white transition-colors">
-                <FaTwitter size={16} />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-primary hover:text-white transition-colors">
-                <FaFacebook size={16} />
-              </a>
-              <a href="#" className="w-9 h-9 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-primary hover:text-white transition-colors">
-                <FaInstagram size={16} />
+              <a href="mailto:support@askjanedigitalsolutions.com" className="w-9 h-9 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-primary hover:text-white transition-colors" title="Email us on Gmail">
+                <FaGoogle size={16} />
               </a>
             </div>
           </div>
@@ -69,11 +60,14 @@ export default function Footer() {
             <ul className="space-y-4 text-muted-foreground text-sm font-medium">
               <li className="flex items-start gap-3">
                 <span className="font-bold text-foreground">Email:</span>
-                <a href="mailto:support@askjanedigitalsolutions.com" className="hover:text-primary transition-colors">hello@askjane.ai</a>
+                <a href="mailto:support@askjanedigitalsolutions.com" className="hover:text-primary transition-colors">support@askjanedigitalsolutions.com</a>
               </li>
               <li className="flex items-start gap-3">
                 <span className="font-bold text-foreground">Phone:</span>
-                <a href="tel:+16474107459" className="hover:text-primary transition-colors">+1 (647) 410-7459</a>
+                <div className="flex flex-col gap-1">
+                  <a href="tel:+14734164233" className="hover:text-primary transition-colors">+1 (473) 416-4233</a>
+                  <a href="tel:+14373653221" className="hover:text-primary transition-colors">+1 (437) 365-3221</a>
+                </div>
               </li>
               <li className="flex items-start gap-3 mt-4">
                 <span className="font-bold text-foreground">Address:</span>
