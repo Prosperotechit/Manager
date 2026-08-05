@@ -1,32 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, PlayCircle, ShieldCheck, Brain, Users, Bot, Activity, Cpu, Database, Zap } from 'lucide-react';
+import { ArrowRight, PlayCircle, ShieldCheck, Brain, Users, Bot } from 'lucide-react';
 import ajdsLogo from '@assets/1abed6a0-48d3-4b20-936a-f5fc57a307a2_1785765976798.jpg';
 import ChatWidget from '@/components/ChatWidget';
-
-// ─── Animated live counter ────────────────────────────────────────────────────
-function LiveNumber({ target, suffix = '' }: { target: number; suffix?: string }) {
-  const [val, setVal] = useState(target - Math.floor(Math.random() * 30));
-  useEffect(() => {
-    const id = setInterval(() => {
-      setVal(v => {
-        const next = v + Math.floor(Math.random() * 3 - 1);
-        return Math.max(target - 40, Math.min(target + 10, next));
-      });
-    }, 1800);
-    return () => clearInterval(id);
-  }, [target]);
-  return <span>{val.toLocaleString()}{suffix}</span>;
-}
-
-// ─── Floating HUD data cards ──────────────────────────────────────────────────
-const HUD_CARDS = [
-  { icon: Activity,  label: 'Models Active',   target: 247,    suffix: '',  color: '#EC407A', top: '8%',  left: '3%'  },
-  { icon: Cpu,       label: 'AI Ops / sec',    target: 18340,  suffix: '',  color: '#00C853', top: '28%', left: '0%'  },
-  { icon: Database,  label: 'Data Points',     target: 99841,  suffix: '+', color: '#EC407A', top: '62%', left: '2%'  },
-  { icon: Zap,       label: 'Automations',     target: 512,    suffix: '',  color: '#00C853', top: '80%', left: '5%'  },
-];
 
 // ─── Circuit SVG background ───────────────────────────────────────────────────
 // viewBox 1000×700 — all coords are absolute within this space
@@ -146,43 +123,6 @@ export default function HeroSection() {
         <CircuitBg />
       </div>
 
-      {/* Floating HUD cards — left side */}
-      {HUD_CARDS.map((card, i) => {
-        const Icon = card.icon;
-        return (
-          <motion.div
-            key={i}
-            className="absolute hidden xl:flex flex-col gap-1 z-10 pointer-events-none"
-            style={{ top: card.top, left: card.left }}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.6 + i * 0.2, duration: 0.5 }}
-          >
-            <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 3 + i * 0.7, repeat: Infinity, ease: 'easeInOut' }}
-              className="bg-white/70 backdrop-blur-sm border rounded-xl px-3 py-2.5 shadow-lg flex items-center gap-2.5 min-w-[140px]"
-              style={{ borderColor: `${card.color}33` }}
-            >
-              <div className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
-                style={{ background: `${card.color}18` }}>
-                <Icon size={14} style={{ color: card.color }} />
-              </div>
-              <div>
-                <p className="text-[9px] font-semibold uppercase tracking-wider" style={{ color: card.color }}>
-                  {card.label}
-                </p>
-                <p className="text-sm font-extrabold text-gray-800 leading-tight tabular-nums">
-                  <LiveNumber target={card.target} suffix={card.suffix} />
-                </p>
-              </div>
-              {/* Status dot */}
-              <div className="ml-auto w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: card.color,
-                boxShadow: `0 0 6px ${card.color}` }} />
-            </motion.div>
-          </motion.div>
-        );
-      })}
 
       {/* ── Content ── */}
       <div className="container mx-auto px-4 md:px-8 lg:px-12 relative z-10 flex-1 flex flex-col justify-center">
