@@ -19,7 +19,6 @@ export default function Navbar() {
     { name: 'Home', href: '#home' },
     { name: 'About Us', href: '#about' },
     { name: 'Services', href: '#services' },
-    { name: 'Solutions', href: '#solutions' },
     { name: 'Industries', href: '#industries' },
     { name: 'Process', href: '#process' },
     { name: 'Contact', href: '#cta' },
