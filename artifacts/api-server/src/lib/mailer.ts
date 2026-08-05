@@ -98,7 +98,7 @@ export async function sendContactEmail(opts: ContactEmailOptions): Promise<void>
       throw new Error(`Resend API error ${response.status}: ${errText}`);
     }
 
-    const data = await response.json();
+    const data = (await response.json()) as { id?: string };
     logger.info({ id: data?.id }, "Contact email sent via Resend");
     return;
   } catch (err) {
