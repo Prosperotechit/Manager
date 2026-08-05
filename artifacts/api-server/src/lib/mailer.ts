@@ -1,5 +1,8 @@
 import nodemailer from "nodemailer";
+import { ReplitConnectors } from "@replit/connectors-sdk";
 import { logger } from "./logger";
+
+const connectors = new ReplitConnectors();
 
 interface ContactEmailOptions {
   name: string;
@@ -32,7 +35,10 @@ function createTransport() {
 export async function sendContactEmail(opts: ContactEmailOptions): Promise<void> {
   const { name, email, company, message } = opts;
 
-  const recipientAddress = "support@askjanedigitalsolutions.com";
+  // Until the askjanedigitalsolutions.com domain is verified in Resend,
+  // deliver to the Resend account owner's inbox (test mode restriction).
+  // Override with CONTACT_RECIPIENT once the domain is verified.
+  const recipientAddress = process.env.CONTACT_RECIPIENT ?? "askjanedigitalsolutions@gmail.com";
   const subject = `New contact form submission from ${name}${company ? ` (${company})` : ""}`;
 
   const textBody = [
@@ -71,15 +77,44 @@ export async function sendContactEmail(opts: ContactEmailOptions): Promise<void>
       </div>
     </div>`;
 
+  // Primary: send via Resend (Replit connector)
+  try {
+    const fromAddress = process.env.RESEND_FROM ?? "AskJane Digital Solutions <onboarding@resend.dev>";
+    const response = await connectors.proxy("resend", "/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: fromAddress,
+        to: [recipientAddress],
+        reply_to: [email],
+        subject,
+        text: textBody,
+        html: htmlBody,
+      }),
+    });
+
+    if (!response.ok) {
+      const errText = await response.text();
+      throw new Error(`Resend API error ${response.status}: ${errText}`);
+    }
+
+    const data = await response.json();
+    logger.info({ id: data?.id }, "Contact email sent via Resend");
+    return;
+  } catch (err) {
+    logger.error({ err }, "Resend send failed — falling back to SMTP if configured");
+  }
+
+  // Fallback: SMTP
   const transport = createTransport();
 
   if (!transport) {
-    // SMTP not configured — log submission so it's never lost
-    logger.info(
+    // Neither Resend nor SMTP worked — log submission so it's never lost
+    logger.warn(
       { submission: { name, email, company, message } },
-      "Contact form submission (SMTP not configured — logged only)",
+      "Contact form submission could not be emailed (logged only)",
     );
-    return;
+    throw new Error("Email delivery failed");
   }
 
   await transport.sendMail({
