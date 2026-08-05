@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, MessageSquareText, X, Send, ChevronDown } from 'lucide-react';
+import { Bot, MessageSquareText, X, Send, ChevronDown, Mail } from 'lucide-react';
 
 // ─── FAQ Knowledge Base ───────────────────────────────────────────────────────
 interface FAQ {
@@ -169,6 +169,21 @@ export default function ChatWidget() {
     }, delay);
   };
 
+  const emailTranscript = () => {
+    const transcript = messages
+      .map(m => `${m.role === 'user' ? 'Me' : 'AskJane Assistant'}: ${m.text.replace(/\*\*/g, '')}`)
+      .join('\n\n');
+    const body = encodeURIComponent(
+      `Hi AskJane team,\n\nI was chatting with your assistant and would like to follow up.\n\n--- Chat transcript ---\n\n${transcript}\n`
+    );
+    const subject = encodeURIComponent('Chat follow-up — AskJane Assistant');
+    window.open(
+      `https://mail.google.com/mail/?view=cm&to=support@askjanedigitalsolutions.com&su=${subject}&body=${body}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     sendMessage(input);
@@ -232,6 +247,13 @@ export default function ChatWidget() {
                   Online · Replies instantly
                 </p>
               </div>
+              <button
+                onClick={emailTranscript}
+                title="Email this conversation to our team"
+                className="p-1.5 rounded-lg hover:bg-white/20 transition-colors"
+              >
+                <Mail size={17} />
+              </button>
               <button onClick={() => setOpen(false)} className="p-1.5 rounded-lg hover:bg-white/20 transition-colors">
                 <ChevronDown size={18} />
               </button>
