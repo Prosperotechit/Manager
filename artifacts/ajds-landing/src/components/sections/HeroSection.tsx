@@ -96,7 +96,7 @@ export default function HeroSection() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
   };
 
-  const scrollToSolutions = () => document.querySelector('#solutions')?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToSolutions = () => document.querySelector('#services')?.scrollIntoView({ behavior: 'smooth' });
   const scrollToProcess   = () => document.querySelector('#process')?.scrollIntoView({ behavior: 'smooth' });
 
   return (
