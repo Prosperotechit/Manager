@@ -120,13 +120,32 @@ export default function HeroSection() {
           >
             {/* The Logo as Illustration */}
             <div className="relative w-full max-w-md xl:max-w-lg aspect-square flex items-center justify-center">
-              <div className="absolute inset-0 bg-secondary/10 rounded-full blur-[80px]" />
-              <img 
-                src={ajdsLogo} 
-                alt="AJDS Cyber Goat Illustration" 
-                className="w-full h-full object-contain z-10"
-                style={{ mixBlendMode: 'screen' }}
-              />
+              {/* SVG luma-key filter: makes black pixels transparent, keeps neon colors opaque */}
+              <svg style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }}>
+                <defs>
+                  <filter id="luma-key" colorInterpolationFilters="sRGB">
+                    <feColorMatrix
+                      type="matrix"
+                      values="1 0 0 0 0
+                              0 1 0 0 0
+                              0 0 1 0 0
+                              0.8 0.8 0.8 0 -0.1"
+                    />
+                  </filter>
+                </defs>
+              </svg>
+              {/* Pink circle background matching reference */}
+              <div
+                className="relative w-full h-full rounded-full flex items-center justify-center"
+                style={{ background: 'hsl(345, 65%, 87%)' }}
+              >
+                <img 
+                  src={ajdsLogo} 
+                  alt="AJDS Cyber Goat Illustration" 
+                  className="w-[82%] h-[82%] object-contain"
+                  style={{ filter: 'url(#luma-key) saturate(1.4) brightness(1.1)' }}
+                />
+              </div>
             </div>
             
             {/* Floating Assistant Card */}
