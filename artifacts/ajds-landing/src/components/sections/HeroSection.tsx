@@ -46,14 +46,6 @@ export default function HeroSection() {
             initial="hidden"
             animate="visible"
           >
-            {/* Top Tag Row */}
-            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2">
-              <span className="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">AI-Powered</span>
-              <span className="text-primary/40 font-black">•</span>
-              <span className="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Impact-Driven</span>
-              <span className="text-primary/40 font-black">•</span>
-              <span className="bg-primary/10 text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Future-Ready</span>
-            </motion.div>
             
             <motion.h1 
               variants={itemVariants}
