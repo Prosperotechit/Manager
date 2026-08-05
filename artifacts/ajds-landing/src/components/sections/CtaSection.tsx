@@ -37,7 +37,9 @@ export default function CtaSection() {
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="mailto:support@askjanedigitalsolutions.com"
+              href="https://mail.google.com/mail/?view=cm&to=support@askjanedigitalsolutions.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full h-14 px-8 text-base font-bold border-2 border-white/20 text-white hover:bg-white hover:text-black transition-colors w-full sm:w-auto"
             >
               Contact Our Team

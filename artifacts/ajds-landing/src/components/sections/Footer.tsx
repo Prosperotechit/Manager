@@ -35,7 +35,7 @@ export default function Footer() {
               An AI implementation and digital transformation company. We build enterprise-grade systems that drive efficiency and growth globally.
             </p>
             <div className="flex gap-3">
-              <a href="mailto:support@askjanedigitalsolutions.com" className="w-9 h-9 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-primary hover:text-white transition-colors" title="Email us on Gmail">
+              <a href="https://mail.google.com/mail/?view=cm&to=support@askjanedigitalsolutions.com" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-muted flex items-center justify-center text-foreground hover:bg-primary hover:text-white transition-colors" title="Email us on Gmail">
                 <FaGoogle size={16} />
               </a>
             </div>
@@ -68,7 +68,7 @@ export default function Footer() {
             <ul className="space-y-4 text-muted-foreground text-sm font-medium">
               <li className="flex items-start gap-3">
                 <span className="font-bold text-foreground">Email:</span>
-                <a href="mailto:support@askjanedigitalsolutions.com" className="hover:text-primary transition-colors">support@askjanedigitalsolutions.com</a>
+                <a href="https://mail.google.com/mail/?view=cm&to=support@askjanedigitalsolutions.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">support@askjanedigitalsolutions.com</a>
               </li>
               <li className="flex items-start gap-3">
                 <span className="font-bold text-foreground">Phone:</span>
