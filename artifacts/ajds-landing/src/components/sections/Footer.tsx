@@ -69,7 +69,7 @@ export default function Footer() {
             <ul className="space-y-4 text-muted-foreground text-sm font-medium">
               <li className="flex items-start gap-3">
                 <span className="font-bold text-foreground">Email:</span>
-                <a href="mailto:askjanedigitalsolutions@gmail.com" className="hover:text-primary transition-colors">hello@askjane.ai</a>
+                <a href="mailto:support@askjanedigitalsolutions.com" className="hover:text-primary transition-colors">hello@askjane.ai</a>
               </li>
               <li className="flex items-start gap-3">
                 <span className="font-bold text-foreground">Phone:</span>

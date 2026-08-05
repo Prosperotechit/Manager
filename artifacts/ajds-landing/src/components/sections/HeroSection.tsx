@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, PlayCircle, ShieldCheck, Brain, Users, MessageSquareText, Bot } from 'lucide-react';
+import { ArrowRight, PlayCircle, ShieldCheck, Brain, Users, Bot } from 'lucide-react';
 import ajdsLogo from '@assets/1abed6a0-48d3-4b20-936a-f5fc57a307a2_1785765976798.jpg';
+import ChatWidget from '@/components/ChatWidget';
 
 export default function HeroSection() {
   const containerVariants = {
@@ -148,27 +149,8 @@ export default function HeroSection() {
               </div>
             </div>
             
-            {/* Floating Assistant Card */}
-            <motion.div 
-              animate={{ y: [0, -15, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute top-10 lg:top-24 right-0 lg:-right-8 bg-green-50 border border-primary/20 shadow-2xl rounded-2xl p-5 flex flex-col gap-3 z-20 w-64"
-            >
-              <div className="flex items-center gap-3 mb-1">
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                  <Bot size={22} />
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-foreground leading-tight">AskJane<br/>Assistant</p>
-                </div>
-              </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Hi! I'm your AI assistant. How can I help you today?
-              </p>
-              <button className="mt-2 w-full bg-secondary hover:bg-secondary/90 text-white rounded-lg py-2.5 px-4 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
-                Chat Now <MessageSquareText size={16} />
-              </button>
-            </motion.div>
+            {/* Floating Chat Widget */}
+            <ChatWidget />
             
           </motion.div>
           
