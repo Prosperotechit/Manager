@@ -77,6 +77,13 @@ export default function Navbar() {
               </a>
             ))}
           </div>
+          <Button 
+            className="rounded-lg px-5 py-5 font-bold shadow-md hover:shadow-lg transition-all bg-primary hover:bg-primary/90 text-white flex items-center gap-2"
+            onClick={(e) => handleNavClick(e as any, '#cta')}
+          >
+            <CalendarDays size={18} />
+            Book Consultation
+          </Button>
         </nav>
 
         {/* Mobile Toggle */}
